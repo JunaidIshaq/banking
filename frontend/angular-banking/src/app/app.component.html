@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Digital Banking Dashboard</h1>
+  <p>Angular frontend consuming Spring Boot microservices through API Gateway.</p>
+
+  <p *ngIf="loadError" class="error">{{ loadError }}</p>
+
+  <section class="card">
+    <h2>Accounts</h2>
+    <ul>
+      <li *ngFor="let account of accounts">
+        <strong>{{ account.ownerName }}</strong>
+        — {{ account.id }}
+        — {{ account.balance | number : '1.2-2' }} {{ account.currency }}
+      </li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Recent Transactions</h2>
+    <ul>
+      <li *ngFor="let transaction of transactions">
+        <strong>{{ transaction.type }}</strong>
+        — {{ transaction.accountId }}
+        — {{ transaction.amount | number : '1.2-2' }}
+        — {{ transaction.timestamp | date : 'medium' }}
+      </li>
+    </ul>
+  </section>
+</div>

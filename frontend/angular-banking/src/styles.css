@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #0f1c3f;
+}
+
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(10, 35, 88, 0.08);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+h1, h2 {
+  margin: 0 0 16px;
+}
+
+ul {
+  padding-left: 18px;
+}
