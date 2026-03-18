@@ -1,35 +1,210 @@
 version: '3.9'
+
 services:
+  # Infrastructure Services
+  postgres:
+    image: postgres:16-alpine
+    container_name: banking-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_MULTIPLE_DATABASES: banking_user,banking_account,banking_transaction,banking_loan,banking_card,banking_notification,banking_statement
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: banking-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Eureka Discovery Server
   discovery-service:
     build:
       context: ./backend
       dockerfile: discovery-service/Dockerfile
+    container_name: banking-discovery
     ports:
       - "8761:8761"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - postgres
 
+  # Spring Cloud Config Server
+  config-server:
+    build:
+      context: ./backend
+      dockerfile: config-server/Dockerfile
+    container_name: banking-config
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CLOUD_CONFIG_SERVER_GIT_URI: https://github.com/your-repo/banking-config
+    depends_on:
+      - discovery-service
+
+  # API Gateway
   api-gateway:
     build:
       context: ./backend
       dockerfile: api-gateway/Dockerfile
+    container_name: banking-gateway
     ports:
       - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
     depends_on:
       - discovery-service
+      - config-server
 
+  # User Service
+  user-service:
+    build:
+      context: ./backend
+      dockerfile: user-service/Dockerfile
+    container_name: banking-user
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_user
+    depends_on:
+      - discovery-service
+      - config-server
+      - postgres
+
+  # Account Service
   account-service:
     build:
       context: ./backend
       dockerfile: account-service/Dockerfile
+    container_name: banking-account
     ports:
       - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_account
     depends_on:
       - discovery-service
+      - config-server
+      - postgres
 
+  # Transaction Service
   transaction-service:
     build:
       context: ./backend
       dockerfile: transaction-service/Dockerfile
+    container_name: banking-transaction
     ports:
       - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_transaction
     depends_on:
       - discovery-service
+      - config-server
+      - postgres
+
+  # Loan Service
+  loan-service:
+    build:
+      context: ./backend
+      dockerfile: loan-service/Dockerfile
+    container_name: banking-loan
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_loan
+    depends_on:
+      - discovery-service
+      - config-server
+      - postgres
+
+  # Card Service
+  card-service:
+    build:
+      context: ./backend
+      dockerfile: card-service/Dockerfile
+    container_name: banking-card
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_card
+    depends_on:
+      - discovery-service
+      - config-server
+      - postgres
+
+  # Notification Service
+  notification-service:
+    build:
+      context: ./backend
+      dockerfile: notification-service/Dockerfile
+    container_name: banking-notification
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_notification
+    depends_on:
+      - discovery-service
+      - config-server
+      - postgres
+
+  # Account Statement Service
+  account-statement-service:
+    build:
+      context: ./backend
+      dockerfile: account-statement-service/Dockerfile
+    container_name: banking-statement
+    ports:
+      - "8087:8087"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking_statement
+    depends_on:
+      - discovery-service
+      - config-server
+      - postgres
+
+  # Currency Exchange Service
+  currency-exchange-service:
+    build:
+      context: ./backend
+      dockerfile: currency-exchange-service/Dockerfile
+    container_name: banking-exchange
+    ports:
+      - "8088:8088"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka
+    depends_on:
+      - discovery-service
+      - config-server
+
+volumes:
+  postgres_data:

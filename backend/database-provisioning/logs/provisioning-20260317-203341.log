@@ -1,0 +1,10 @@
+[2026-03-17 20:33:41] [INFO] Creating user: account_svc
+[2026-03-17 20:33:41] [SUCCESS] User 'account_svc' created successfully
+[2026-03-17 20:33:41] [INFO] Granting permissions on 'banking_account_db' to 'account_svc'
+[2026-03-17 20:33:41] [SUCCESS] Permissions granted on 'banking_account_db' to 'account_svc'
+[2026-03-17 20:33:41] [INFO] Executing migrations for account-service from /home/junaid/Documents/junaid/Banking Java + Spring Boot/banking/backend/database-provisioning/sql/migrations/account-service.sql
+[2026-03-17 20:33:41] [SUCCESS] Migrations executed successfully for account-service
+[2026-03-17 20:33:41] [INFO] Testing connection to database: banking_account_db
+[2026-03-17 20:33:41] [SUCCESS] Connection test passed for 'banking_account_db'
+[2026-03-17 20:33:41] [SUCCESS] Database provisioning completed for account-service
+[2026-03-17 20:33:41] [INFO] Creating database: banking_transaction_db

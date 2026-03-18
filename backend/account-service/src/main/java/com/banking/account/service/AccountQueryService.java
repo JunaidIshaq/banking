@@ -11,8 +11,18 @@ public class AccountQueryService {
 
     public List<AccountDto> listAccounts() {
         return List.of(
-                new AccountDto("ACC-1001", "Ayesha Khan", new BigDecimal("15800.45"), "USD"),
-                new AccountDto("ACC-1002", "Rohan Patel", new BigDecimal("9200.00"), "USD")
+                AccountDto.builder()
+                        .accountNumber("ACC-1001")
+                        .accountHolderName("Ayesha Khan")
+                        .balance(new BigDecimal("15800.45"))
+                        .currency("USD")
+                        .build(),
+                AccountDto.builder()
+                        .accountNumber("ACC-1002")
+                        .accountHolderName("Rohan Patel")
+                        .balance(new BigDecimal("9200.00"))
+                        .currency("USD")
+                        .build()
         );
     }
 }

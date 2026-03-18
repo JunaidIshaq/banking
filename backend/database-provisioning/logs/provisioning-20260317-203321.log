@@ -1,0 +1,12 @@
+[2026-03-17 20:33:21] [INFO] Starting database provisioning for environment: development
+[2026-03-17 20:33:21] [INFO] PostgreSQL Server: localhost:5432
+[2026-03-17 20:33:21] [INFO] Admin User: postgres
+[2026-03-17 20:33:21] [INFO] Checking dependencies...
+[2026-03-17 20:33:21] [SUCCESS] All dependencies satisfied
+[2026-03-17 20:33:21] [INFO] Parsing configuration for environment: development
+[2026-03-17 20:33:21] [SUCCESS] Configuration parsed successfully
+[2026-03-17 20:33:21] [INFO] Creating database: banking_statement_db
+[2026-03-17 20:33:21] [SUCCESS] Database 'banking_statement_db' created successfully
+[2026-03-17 20:33:21] [INFO] Creating user: statement_svc
+[2026-03-17 20:33:21] [SUCCESS] User 'statement_svc' created successfully
+[2026-03-17 20:33:21] [INFO] Granting permissions on 'banking_statement_db' to 'statement_svc'

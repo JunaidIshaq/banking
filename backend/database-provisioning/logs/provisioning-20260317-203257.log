@@ -1,0 +1,69 @@
+[2026-03-17 20:32:57] [INFO] Starting database provisioning for environment: development
+[2026-03-17 20:32:57] [INFO] PostgreSQL Server: localhost:5432
+[2026-03-17 20:32:57] [INFO] Admin User: postgres
+[2026-03-17 20:32:57] [WARNING] DRY RUN MODE - No changes will be made
+[2026-03-17 20:32:57] [INFO] Checking dependencies...
+[2026-03-17 20:32:57] [SUCCESS] All dependencies satisfied
+[2026-03-17 20:32:57] [INFO] Parsing configuration for environment: development
+[2026-03-17 20:32:57] [SUCCESS] Configuration parsed successfully
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_statement_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: statement_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_statement_db to statement_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_statement_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_statement_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for account-statement-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_loan_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: loan_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_loan_db to loan_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_loan_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_loan_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for loan-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_exchange_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: exchange_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_exchange_db to exchange_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_exchange_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_exchange_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for currency-exchange-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_notification_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: notification_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_notification_db to notification_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_notification_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_notification_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for notification-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_config_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: 
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_config_db to 
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_config_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_config_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for config-server
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_card_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: card_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_card_db to card_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_card_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_card_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for card-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_account_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: account_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_account_db to account_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_account_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_account_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for account-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_transaction_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: transaction_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_transaction_db to transaction_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_transaction_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_transaction_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for transaction-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_discovery_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: 
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_discovery_db to 
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_discovery_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_discovery_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for discovery-service
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create database: banking_user_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would create user: user_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would grant permissions on banking_user_db to user_svc
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would execute migrations for banking_user_db
+[2026-03-17 20:32:57] [INFO] [DRY-RUN] Would test connection to: banking_user_db
+[2026-03-17 20:32:57] [SUCCESS] Database provisioning completed for user-service
+[2026-03-17 20:32:57] [SUCCESS] All databases provisioned successfully!

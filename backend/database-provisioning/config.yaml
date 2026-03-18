@@ -1,0 +1,171 @@
+# Database Provisioning Configuration
+# ======================================
+# This configuration file manages database names and credentials
+# across different environments (development, staging, production)
+
+# Base credentials (used as template)
+base:
+  postgres_user: "postgres"
+  postgres_password: "postgres"
+  host: "localhost"
+  port: 5432
+
+# Environment-specific settings
+environments:
+  development:
+    description: "Development environment - local PostgreSQL"
+    host: "localhost"
+    port: 5432
+    postgres_user: "postgres"
+    postgres_password: "postgres"
+    databases:
+      - service_name: "user-service"
+        database_name: "banking_user_db"
+        description: "User management and authentication"
+      - service_name: "account-service"
+        database_name: "banking_account_db"
+        description: "Account management"
+      - service_name: "transaction-service"
+        database_name: "banking_transaction_db"
+        description: "Transaction processing"
+      - service_name: "card-service"
+        database_name: "banking_card_db"
+        description: "Card management"
+      - service_name: "loan-service"
+        database_name: "banking_loan_db"
+        description: "Loan processing"
+      - service_name: "notification-service"
+        database_name: "banking_notification_db"
+        description: "Notification delivery"
+      - service_name: "account-statement-service"
+        database_name: "banking_statement_db"
+        description: "Account statements"
+      - service_name: "currency-exchange-service"
+        database_name: "banking_exchange_db"
+        description: "Currency exchange"
+      - service_name: "discovery-service"
+        database_name: "banking_discovery_db"
+        description: "Service discovery (optional - often uses Eureka)"
+      - service_name: "config-server"
+        database_name: "banking_config_db"
+        description: "Configuration server (optional)"
+
+  staging:
+    description: "Staging environment - staging PostgreSQL server"
+    host: "staging-db.banking.com"
+    port: 5432
+    postgres_user: "postgres"
+    postgres_password: "${STAGING_DB_PASSWORD}"
+    databases:
+      - service_name: "user-service"
+        database_name: "staging_user_db"
+        description: "User management and authentication"
+      - service_name: "account-service"
+        database_name: "staging_account_db"
+        description: "Account management"
+      - service_name: "transaction-service"
+        database_name: "staging_transaction_db"
+        description: "Transaction processing"
+      - service_name: "card-service"
+        database_name: "staging_card_db"
+        description: "Card management"
+      - service_name: "loan-service"
+        database_name: "staging_loan_db"
+        description: "Loan processing"
+      - service_name: "notification-service"
+        database_name: "staging_notification_db"
+        description: "Notification delivery"
+      - service_name: "account-statement-service"
+        database_name: "staging_statement_db"
+        description: "Account statements"
+      - service_name: "currency-exchange-service"
+        database_name: "staging_exchange_db"
+        description: "Currency exchange"
+
+  production:
+    description: "Production environment - production PostgreSQL cluster"
+    host: "prod-db.banking.com"
+    port: 5432
+    postgres_user: "postgres"
+    postgres_password: "${PROD_DB_PASSWORD}"
+    databases:
+      - service_name: "user-service"
+        database_name: "prod_user_db"
+        description: "User management and authentication"
+      - service_name: "account-service"
+        database_name: "prod_account_db"
+        description: "Account management"
+      - service_name: "transaction-service"
+        database_name: "prod_transaction_db"
+        description: "Transaction processing"
+      - service_name: "card-service"
+        database_name: "prod_card_db"
+        description: "Card management"
+      - service_name: "loan-service"
+        database_name: "prod_loan_db"
+        description: "Loan processing"
+      - service_name: "notification-service"
+        database_name: "prod_notification_db"
+        description: "Notification delivery"
+      - service_name: "account-statement-service"
+        database_name: "prod_statement_db"
+        description: "Account statements"
+      - service_name: "currency-exchange-service"
+        database_name: "prod_exchange_db"
+        description: "Currency exchange"
+
+# Database user configuration for each service
+# Each service gets its own user with appropriate permissions
+service_users:
+  user-service:
+    username: "user_svc"
+    password: "${USER_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  account-service:
+    username: "account_svc"
+    password: "${ACCOUNT_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  transaction-service:
+    username: "transaction_svc"
+    password: "${TRANSACTION_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  card-service:
+    username: "card_svc"
+    password: "${CARD_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  loan-service:
+    username: "loan_svc"
+    password: "${LOAN_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  notification-service:
+    username: "notification_svc"
+    password: "${NOTIFICATION_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  account-statement-service:
+    username: "statement_svc"
+    password: "${STATEMENT_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+  currency-exchange-service:
+    username: "exchange_svc"
+    password: "${EXCHANGE_SVC_PASSWORD}"
+    permissions: ["CONNECT", "CREATE", "TEMPORARY"]
+
+# Migration script settings
+migrations:
+  enabled: true
+  directory: "sql/migrations"
+  auto_execute: true
+  backup_before_migration: true
+
+# Logging settings
+logging:
+  level: "INFO"
+  output_file: "logs/database-provisioning.log"
+  console_output: true
+
+# Connection verification settings
+connection_verification:
+  enabled: true
+  max_retries: 3
+  retry_delay_seconds: 5
+  timeout_seconds: 10

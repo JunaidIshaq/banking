@@ -1,0 +1,420 @@
+------------------------------------------------------------------------
+Service: account-statement-service
+Database: banking_statement_db
+Host: localhost
+Port: 5432
+Username: statement_svc
+Password: statement_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_statement_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_statement_db
+  spring.datasource.username=statement_svc
+  spring.datasource.password=statement_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: loan-service
+Database: banking_loan_db
+Host: localhost
+Port: 5432
+Username: loan_svc
+Password: loan_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_loan_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_loan_db
+  spring.datasource.username=loan_svc
+  spring.datasource.password=loan_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: currency-exchange-service
+Database: banking_exchange_db
+Host: localhost
+Port: 5432
+Username: exchange_svc
+Password: exchange_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_exchange_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_exchange_db
+  spring.datasource.username=exchange_svc
+  spring.datasource.password=exchange_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: notification-service
+Database: banking_notification_db
+Host: localhost
+Port: 5432
+Username: notification_svc
+Password: notification_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_notification_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_notification_db
+  spring.datasource.username=notification_svc
+  spring.datasource.password=notification_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: config-server
+Database: banking_config_db
+Host: localhost
+Port: 5432
+Username: 
+Password: 
+Connection URL: jdbc:postgresql://localhost:5432/banking_config_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_config_db
+  spring.datasource.username=
+  spring.datasource.password=
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: card-service
+Database: banking_card_db
+Host: localhost
+Port: 5432
+Username: card_svc
+Password: card_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_card_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_card_db
+  spring.datasource.username=card_svc
+  spring.datasource.password=card_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: account-service
+Database: banking_account_db
+Host: localhost
+Port: 5432
+Username: account_svc
+Password: account_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_account_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_account_db
+  spring.datasource.username=account_svc
+  spring.datasource.password=account_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: transaction-service
+Database: banking_transaction_db
+Host: localhost
+Port: 5432
+Username: transaction_svc
+Password: transaction_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_transaction_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_transaction_db
+  spring.datasource.username=transaction_svc
+  spring.datasource.password=transaction_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: discovery-service
+Database: banking_discovery_db
+Host: localhost
+Port: 5432
+Username: 
+Password: 
+Connection URL: jdbc:postgresql://localhost:5432/banking_discovery_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_discovery_db
+  spring.datasource.username=
+  spring.datasource.password=
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: user-service
+Database: banking_user_db
+Host: localhost
+Port: 5432
+Username: user_svc
+Password: user_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_user_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_user_db
+  spring.datasource.username=user_svc
+  spring.datasource.password=user_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: account-statement-service
+Database: banking_statement_db
+Host: localhost
+Port: 5432
+Username: statement_svc
+Password: statement_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_statement_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_statement_db
+  spring.datasource.username=statement_svc
+  spring.datasource.password=statement_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: loan-service
+Database: banking_loan_db
+Host: localhost
+Port: 5432
+Username: loan_svc
+Password: loan_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_loan_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_loan_db
+  spring.datasource.username=loan_svc
+  spring.datasource.password=loan_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: currency-exchange-service
+Database: banking_exchange_db
+Host: localhost
+Port: 5432
+Username: exchange_svc
+Password: exchange_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_exchange_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_exchange_db
+  spring.datasource.username=exchange_svc
+  spring.datasource.password=exchange_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: notification-service
+Database: banking_notification_db
+Host: localhost
+Port: 5432
+Username: notification_svc
+Password: notification_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_notification_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_notification_db
+  spring.datasource.username=notification_svc
+  spring.datasource.password=notification_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: config-server
+Database: banking_config_db
+Host: localhost
+Port: 5432
+Username: config_svc
+Password: config_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_config_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_config_db
+  spring.datasource.username=config_svc
+  spring.datasource.password=config_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: card-service
+Database: banking_card_db
+Host: localhost
+Port: 5432
+Username: card_svc
+Password: card_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_card_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_card_db
+  spring.datasource.username=card_svc
+  spring.datasource.password=card_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: account-service
+Database: banking_account_db
+Host: localhost
+Port: 5432
+Username: account_svc
+Password: account_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_account_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_account_db
+  spring.datasource.username=account_svc
+  spring.datasource.password=account_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: transaction-service
+Database: banking_transaction_db
+Host: localhost
+Port: 5432
+Username: transaction_svc
+Password: transaction_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_transaction_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_transaction_db
+  spring.datasource.username=transaction_svc
+  spring.datasource.password=transaction_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: discovery-service
+Database: banking_discovery_db
+Host: localhost
+Port: 5432
+Username: discovery_svc
+Password: discovery_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_discovery_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_discovery_db
+  spring.datasource.username=discovery_svc
+  spring.datasource.password=discovery_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: user-service
+Database: banking_user_db
+Host: localhost
+Port: 5432
+Username: user_svc
+Password: user_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_user_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_user_db
+  spring.datasource.username=user_svc
+  spring.datasource.password=user_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: account-statement-service
+Database: banking_statement_db
+Host: localhost
+Port: 5432
+Username: statement_svc
+Password: statement_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_statement_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_statement_db
+  spring.datasource.username=statement_svc
+  spring.datasource.password=statement_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: loan-service
+Database: banking_loan_db
+Host: localhost
+Port: 5432
+Username: loan_svc
+Password: loan_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_loan_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_loan_db
+  spring.datasource.username=loan_svc
+  spring.datasource.password=loan_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: currency-exchange-service
+Database: banking_exchange_db
+Host: localhost
+Port: 5432
+Username: exchange_svc
+Password: exchange_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_exchange_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_exchange_db
+  spring.datasource.username=exchange_svc
+  spring.datasource.password=exchange_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: notification-service
+Database: banking_notification_db
+Host: localhost
+Port: 5432
+Username: notification_svc
+Password: notification_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_notification_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_notification_db
+  spring.datasource.username=notification_svc
+  spring.datasource.password=notification_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: config-server
+Database: banking_config_db
+Host: localhost
+Port: 5432
+Username: config_svc
+Password: config_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_config_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_config_db
+  spring.datasource.username=config_svc
+  spring.datasource.password=config_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: card-service
+Database: banking_card_db
+Host: localhost
+Port: 5432
+Username: card_svc
+Password: card_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_card_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_card_db
+  spring.datasource.username=card_svc
+  spring.datasource.password=card_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: account-service
+Database: banking_account_db
+Host: localhost
+Port: 5432
+Username: account_svc
+Password: account_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_account_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_account_db
+  spring.datasource.username=account_svc
+  spring.datasource.password=account_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: transaction-service
+Database: banking_transaction_db
+Host: localhost
+Port: 5432
+Username: transaction_svc
+Password: transaction_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_transaction_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_transaction_db
+  spring.datasource.username=transaction_svc
+  spring.datasource.password=transaction_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: discovery-service
+Database: banking_discovery_db
+Host: localhost
+Port: 5432
+Username: discovery_svc
+Password: discovery_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_discovery_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_discovery_db
+  spring.datasource.username=discovery_svc
+  spring.datasource.password=discovery_svc_dev
+------------------------------------------------------------------------
+------------------------------------------------------------------------
+Service: user-service
+Database: banking_user_db
+Host: localhost
+Port: 5432
+Username: user_svc
+Password: user_svc_dev
+Connection URL: jdbc:postgresql://localhost:5432/banking_user_db
+
+Spring Datasource Config:
+  spring.datasource.url=jdbc:postgresql://localhost:5432/banking_user_db
+  spring.datasource.username=user_svc
+  spring.datasource.password=user_svc_dev
+------------------------------------------------------------------------

@@ -1,0 +1,34 @@
+========================================
+DATABASE PROVISIONING SUMMARY REPORT
+========================================
+
+Environment: development
+Date: 2026-03-17 20:32:57
+PostgreSQL Host: localhost:5432
+Admin User: postgres
+
+========================================
+DATABASES CREATED
+========================================
+- account-statement-service -> banking_statement_db (user: statement_svc)
+- loan-service -> banking_loan_db (user: loan_svc)
+- currency-exchange-service -> banking_exchange_db (user: exchange_svc)
+- notification-service -> banking_notification_db (user: notification_svc)
+- config-server -> banking_config_db (user: )
+- card-service -> banking_card_db (user: card_svc)
+- account-service -> banking_account_db (user: account_svc)
+- transaction-service -> banking_transaction_db (user: transaction_svc)
+- discovery-service -> banking_discovery_db (user: )
+- user-service -> banking_user_db (user: user_svc)
+
+========================================
+CONNECTION DETAILS
+========================================
+See: database-connection-details.txt
+
+========================================
+CONFIGURATION FILES GENERATED
+========================================
+- Provisioning summary: /home/junaid/Documents/junaid/Banking Java + Spring Boot/banking/backend/database-provisioning/output/provisioning-summary-20260317-203257.txt
+- Connection details: /home/junaid/Documents/junaid/Banking Java + Spring Boot/banking/backend/database-provisioning/output/database-connection-details.txt
+- Logs: /home/junaid/Documents/junaid/Banking Java + Spring Boot/banking/backend/database-provisioning/logs/provisioning-*.log

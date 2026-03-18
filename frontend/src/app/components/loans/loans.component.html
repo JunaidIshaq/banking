@@ -1,0 +1,442 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Loans</h2>
+    <button class="btn btn-primary" (click)="openApplyModal()">
+      <i class="bi bi-plus-lg me-2"></i>Apply for Loan
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab() === 'active'"
+              (click)="activeTab.set('active')">
+        My Loans
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab() === 'apply'"
+              (click)="activeTab.set('apply')">
+        Apply for Loan
+      </button>
+    </li>
+  </ul>
+
+  <!-- Error Alert -->
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>
+        {{ error() }}
+        <button class="btn btn-link btn-sm" (click)="clearError()">Dismiss</button>
+      </div>
+    </div>
+  }
+
+  <!-- Loading Spinner -->
+  @if (loading()) {
+    <div class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+
+  <!-- My Loans Tab -->
+  @if (activeTab() === 'active') {
+    <div class="row g-4">
+      @for (loan of loans(); track loan.id) {
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 loan-card" (click)="openDetailsModal(loan)">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h5 class="card-title mb-1">{{ formatLoanType(loan.loanType) }} Loan</h5>
+                  <small class="text-muted">{{ loan.loanNumber }}</small>
+                </div>
+                <span class="badge" [ngClass]="getLoanStatusBadgeClass(loan.status)">
+                  {{ loan.status }}
+                </span>
+              </div>
+
+              <!-- Loan Amount -->
+              <div class="mb-3">
+                <small class="text-muted d-block">Principal Amount</small>
+                <h4 class="mb-0">{{ loan.principalAmount | currency }}</h4>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                  <small class="text-muted">Progress</small>
+                  <small class="fw-bold">{{ getProgressPercentage(loan) }}%</small>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-success" [style.width.%]="getProgressPercentage(loan)"></div>
+                </div>
+              </div>
+
+              <!-- Loan Details -->
+              <div class="row text-center border-top pt-3">
+                <div class="col-4">
+                  <small class="text-muted d-block">Monthly</small>
+                  <strong>{{ loan.monthlyPayment | currency }}</strong>
+                </div>
+                <div class="col-4">
+                  <small class="text-muted d-block">Paid</small>
+                  <strong class="text-success">{{ loan.paidAmount | currency }}</strong>
+                </div>
+                <div class="col-4">
+                  <small class="text-muted d-block">Remaining</small>
+                  <strong class="text-danger">{{ loan.remainingAmount | currency }}</strong>
+                </div>
+              </div>
+
+              <!-- Action Button -->
+              @if (loan.status === 'ACTIVE' || loan.status === 'DISBURSED') {
+                <button class="btn btn-outline-primary btn-sm w-100 mt-3"
+                        (click)="openPaymentModal(loan); $event.stopPropagation()">
+                  Make Payment
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        @if (!loading()) {
+          <div class="col-12">
+            <div class="text-center py-5">
+              <i class="bi bi-cash-stack display-1 text-muted"></i>
+              <h4 class="mt-3">No Loans Found</h4>
+              <p class="text-muted">You don't have any active loans. Apply for a loan to get started.</p>
+              <button class="btn btn-primary mt-2" (click)="openApplyModal()">
+                <i class="bi bi-plus-lg me-2"></i>Apply for Your First Loan
+              </button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <!-- Apply for Loan Tab -->
+  @if (activeTab() === 'apply') {
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title mb-4">Loan Application Form</h5>
+            <form>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Select Account</label>
+                  <select class="form-select" [(ngModel)]="selectedAccountId" name="accountId">
+                    <option value="">Choose an account...</option>
+                    @for (account of accounts(); track account.id) {
+                      <option [value]="account.id">
+                        {{ account.accountHolderName }} - {{ account.accountNumber }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Loan Type</label>
+                  <select class="form-select" [(ngModel)]="selectedLoanType" name="loanType">
+                    @for (type of getLoanTypeOptions(); track type) {
+                      <option [value]="type">{{ formatLoanType(type) }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Principal Amount</label>
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="number" class="form-control" [(ngModel)]="principalAmount" name="principalAmount"
+                           min="100" max="10000000" step="1000">
+                  </div>
+                  <small class="text-muted">Min: $100 - Max: $10,000,000</small>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Loan Term</label>
+                  <select class="form-select" [(ngModel)]="termMonths" name="termMonths">
+                    @for (term of getTermOptions(); track term) {
+                      <option [value]="term">{{ term }} months</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Purpose (Optional)</label>
+                <input type="text" class="form-control" [(ngModel)]="purpose" name="purpose"
+                       placeholder="What will you use the loan for?">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description (Optional)</label>
+                <textarea class="form-control" [(ngModel)]="description" name="description" rows="3"
+                          placeholder="Additional details about your loan request"></textarea>
+              </div>
+
+              <button type="button" class="btn btn-primary" [disabled]="!isValidLoanRequest() || loading()"
+                      (click)="applyForLoan()">
+                @if (loading()) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan Calculator Preview -->
+      <div class="col-lg-4">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h5 class="card-title">Loan Calculator</h5>
+            @if (principalAmount > 0) {
+              <div class="mt-3">
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Principal Amount</span>
+                  <strong>{{ principalAmount | currency }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Term</span>
+                  <strong>{{ termMonths }} months</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Est. Interest Rate</span>
+                  <strong>10% APR</strong>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Est. Monthly Payment</span>
+                  <strong class="text-primary">{{ estimatedMonthlyPayment() | currency }}</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Total Repayment</span>
+                  <strong>{{ totalEstimatedPayment() | currency }}</strong>
+                </div>
+              </div>
+            } @else {
+              <p class="text-muted mt-3">Enter loan amount and term to see estimated payments.</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Apply for Loan Modal -->
+@if (showApplyModal()) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Apply for Loan</h5>
+          <button type="button" class="btn-close" (click)="closeApplyModal()"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Please fill out the loan application form in the "Apply for Loan" tab.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeApplyModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Payment Modal -->
+@if (showPaymentModal() && selectedLoan()) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Make Loan Payment</h5>
+          <button type="button" class="btn-close" (click)="closePaymentModal()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <small class="text-muted">Loan</small>
+            <h6>{{ formatLoanType(selectedLoan()!.loanType) }} Loan - {{ selectedLoan()!.loanNumber }}</h6>
+          </div>
+          <div class="mb-3">
+            <small class="text-muted">Remaining Balance</small>
+            <h4 class="text-danger">{{ selectedLoan()!.remainingAmount | currency }}</h4>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment Amount</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input type="number" class="form-control" [(ngModel)]="paymentAmount" name="paymentAmount"
+                     [min]="0.01" [max]="selectedLoan()!.remainingAmount" step="0.01">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select class="form-select" [(ngModel)]="paymentMethod" name="paymentMethod">
+              <option value="ACCOUNT_TRANSFER">Account Transfer</option>
+              <option value="DEBIT_CARD">Debit Card</option>
+              <option value="CREDIT_CARD">Credit Card</option>
+              <option value="CASH">Cash</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Notes (Optional)</label>
+            <textarea class="form-control" [(ngModel)]="paymentNotes" name="paymentNotes" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closePaymentModal()">Cancel</button>
+          <button type="button" class="btn btn-primary" [disabled]="!isValidPayment() || loading()"
+                  (click)="makePayment()">
+            @if (loading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Make Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Loan Details Modal -->
+@if (showDetailsModal() && selectedLoan()) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Loan Details</h5>
+          <button type="button" class="btn-close" (click)="closeDetailsModal()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h6 class="text-muted mb-2">Loan Information</h6>
+              <table class="table table-borderless">
+                <tr>
+                  <td class="text-muted">Loan Number</td>
+                  <td class="fw-bold">{{ selectedLoan()!.loanNumber }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Loan Type</td>
+                  <td>{{ formatLoanType(selectedLoan()!.loanType) }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Principal Amount</td>
+                  <td class="fw-bold">{{ selectedLoan()!.principalAmount | currency }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Interest Rate</td>
+                  <td>{{ selectedLoan()!.interestRate * 100 | number:'1.2-2' }}% APR</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Term</td>
+                  <td>{{ selectedLoan()!.termMonths }} months</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Monthly Payment</td>
+                  <td class="fw-bold">{{ selectedLoan()!.monthlyPayment | currency }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Total Amount</td>
+                  <td class="fw-bold">{{ selectedLoan()!.totalAmount | currency }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Status</td>
+                  <td><span class="badge" [ngClass]="getLoanStatusBadgeClass(selectedLoan()!.status)">
+                    {{ selectedLoan()!.status }}
+                  </span></td>
+                </tr>
+              </table>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-muted mb-2">Payment Summary</h6>
+              <div class="card bg-light">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Paid Amount</span>
+                    <strong class="text-success">{{ selectedLoan()!.paidAmount | currency }}</strong>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Remaining</span>
+                    <strong class="text-danger">{{ selectedLoan()!.remainingAmount | currency }}</strong>
+                  </div>
+                  <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                      <small>Progress</small>
+                      <small>{{ getProgressPercentage(selectedLoan()!) }}%</small>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                      <div class="progress-bar bg-success" [style.width.%]="getProgressPercentage(selectedLoan()!)"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              @if (selectedLoan()!.purpose) {
+                <div class="mt-3">
+                  <h6 class="text-muted mb-2">Purpose</h6>
+                  <p class="mb-0">{{ selectedLoan()!.purpose }}</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Payment History -->
+          <h6 class="text-muted mb-2">Payment History</h6>
+          @if (loanPayments().length > 0) {
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (payment of loanPayments(); track payment.id) {
+                    <tr>
+                      <td>{{ payment.paymentDate | date:'mediumDate' }}</td>
+                      <td class="fw-bold">{{ payment.paymentAmount | currency }}</td>
+                      <td>{{ payment.principalAmount | currency }}</td>
+                      <td>{{ payment.interestAmount | currency }}</td>
+                      <td>{{ payment.remainingBalance | currency }}</td>
+                      <td><span class="badge" [ngClass]="getPaymentStatusBadgeClass(payment.status)">
+                        {{ payment.status }}
+                      </span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="text-muted">No payment history available.</p>
+          }
+        </div>
+        <div class="modal-footer">
+          @if (selectedLoan()!.status === 'ACTIVE' || selectedLoan()!.status === 'DISBURSED') {
+            <button type="button" class="btn btn-primary" (click)="openPaymentModal(selectedLoan()!)">
+              Make Payment
+            </button>
+          }
+          <button type="button" class="btn btn-secondary" (click)="closeDetailsModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,17 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.footer {
+  background-color: #202124;
+  color: #fff;
+  padding: 1.5rem 0;
+  text-align: center;
+}

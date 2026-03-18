@@ -1,24 +1,112 @@
 server:
   port: 8080
 
+jwt:
+  secret: MySecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLongForSecurity
+  expiration: 86400000
+
 spring:
+  main:
+    web-application-type: reactive
   application:
     name: api-gateway
+  config.import: optional:configserver:http://localhost:8888
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
   cloud:
     gateway:
       discovery:
         locator:
           enabled: true
           lower-case-service-id: true
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedCredentials: true
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "Authorization"
+              - "Content-Type"
+              - "X-Requested-With"
+            maxAge: 3600
       routes:
+        - id: user-service-route
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=0
+        - id: user-service-api-route
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=0
         - id: account-service-route
           uri: lb://account-service
           predicates:
             - Path=/api/accounts/**
+          filters:
+            - StripPrefix=0
         - id: transaction-service-route
-          uri: lb://transaction-service
+          uri: http://localhost:8082
           predicates:
             - Path=/api/transactions/**
+          filters:
+            - StripPrefix=0
+        - id: loan-service-route
+          uri: lb://loan-service
+          predicates:
+            - Path=/api/loans/**
+          filters:
+            - StripPrefix=0
+        - id: card-service-route
+          uri: lb://card-service
+          predicates:
+            - Path=/api/cards/**
+          filters:
+            - StripPrefix=0
+        - id: notification-service-route
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=0
+        - id: account-statement-service-route
+          uri: lb://account-statement-service
+          predicates:
+            - Path=/api/statements/**
+          filters:
+            - StripPrefix=0
+        - id: currency-exchange-service-route
+          uri: lb://currency-exchange-service
+          predicates:
+            - Path=/api/exchange/**
+          filters:
+            - StripPrefix=0
+        - id: audit-service-route
+          uri: lb://audit-service
+          predicates:
+            - Path=/api/audit/**
+          filters:
+            - StripPrefix=0
+        - id: admin-service-route
+          uri: lb://admin-service
+          predicates:
+            - Path=/api/admin/**
+          filters:
+            - StripPrefix=0
 
 eureka:
   client:
@@ -29,4 +117,25 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,gateway
+        include: health,info,gateway,ratelimit
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      accountService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+      transactionService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50

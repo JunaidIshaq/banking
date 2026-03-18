@@ -1,0 +1,244 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">My Cards</h2>
+    <button class="btn btn-primary" (click)="openIssueCardModal()">
+      <i class="bi bi-plus-lg me-2"></i>Request New Card
+    </button>
+  </div>
+
+  <!-- Error Alert -->
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>
+        {{ error() }}
+        <button class="btn btn-link btn-sm" (click)="clearError()">Dismiss</button>
+      </div>
+    </div>
+  }
+
+  <!-- Loading Spinner -->
+  @if (loading()) {
+    <div class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Cards Grid -->
+  <div class="row g-4">
+    @for (card of cards(); track card.id) {
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 card-hover" (click)="openCardDetailsModal(card)">
+          <div class="card-body">
+            <!-- Card Visual -->
+            <div class="card-visual mb-3" [ngClass]="getCardTypeClass(card.cardType)">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="card-type-badge">{{ card.cardType }}</span>
+                @if (card.cardType === 'CREDIT' || card.cardType === 'VISA') {
+                  <i class="bi bi-credit-card card-icon"></i>
+                } @else {
+                  <i class="bi bi-bank card-icon"></i>
+                }
+              </div>
+              <div class="card-number mt-4">
+                {{ formatCardNumber(card.cardNumber) }}
+              </div>
+              <div class="d-flex justify-content-between mt-3">
+                <div>
+                  <small class="text-white-50">Card Holder</small>
+                  <div class="cardholder-name">{{ card.cardholderName }}</div>
+                </div>
+                <div>
+                  <small class="text-white-50">Expires</small>
+                  <div class="expiry">{{ card.expiryDate | date:'MM/yy' }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge" [ngClass]="getCardStatusBadgeClass(card.status)">
+                  {{ card.status }}
+                </span>
+              </div>
+              @if (card.creditLimit && card.cardType === 'CREDIT') {
+                <div class="text-end">
+                  <small class="text-muted">Available Credit</small>
+                  <div class="fw-bold">{{ card.availableBalance | currency }}</div>
+                </div>
+              } @else {
+                <div class="text-end">
+                  <small class="text-muted">Balance</small>
+                  <div class="fw-bold">{{ card.availableBalance || 0 | currency }}</div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      @if (!loading()) {
+        <div class="col-12">
+          <div class="text-center py-5">
+            <i class="bi bi-credit-card display-1 text-muted"></i>
+            <h4 class="mt-3">No Cards Found</h4>
+            <p class="text-muted">You don't have any cards yet. Request a new card to get started.</p>
+            <button class="btn btn-primary mt-2" (click)="openIssueCardModal()">
+              <i class="bi bi-plus-lg me-2"></i>Request Your First Card
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<!-- Issue Card Modal -->
+@if (showIssueCardModal()) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Request New Card</h5>
+          <button type="button" class="btn-close" (click)="closeIssueCardModal()"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Select Account</label>
+              <select class="form-select" [(ngModel)]="selectedAccountId" name="accountId">
+                <option value="">Choose an account...</option>
+                @for (account of accounts(); track account.id) {
+                  <option [value]="account.id">
+                    {{ account.accountHolderName }} - {{ account.accountNumber }}
+                  </option>
+                }
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Card Type</label>
+              <select class="form-select" [(ngModel)]="selectedCardType" name="cardType">
+                @for (type of getCardTypeOptions(); track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Cardholder Name</label>
+              <input type="text" class="form-control" [(ngModel)]="cardholderName" name="cardholderName"
+                     placeholder="Name as it appears on card">
+            </div>
+            @if (selectedCardType === 'CREDIT') {
+              <div class="mb-3">
+                <label class="form-label">Credit Limit</label>
+                <input type="number" class="form-control" [(ngModel)]="creditLimit" name="creditLimit"
+                       min="1000" max="100000" step="1000">
+                <small class="text-muted">Minimum: $1,000 - Maximum: $100,000</small>
+              </div>
+            }
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeIssueCardModal()">Cancel</button>
+          <button type="button" class="btn btn-primary" [disabled]="!isValidCardRequest() || loading()"
+                  (click)="issueCard()">
+            @if (loading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Submit Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Card Details Modal -->
+@if (showCardDetailsModal() && selectedCard()) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Card Details</h5>
+          <button type="button" class="btn-close" (click)="closeCardDetailsModal()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h6 class="text-muted mb-2">Card Information</h6>
+              <table class="table table-borderless">
+                <tr>
+                  <td class="text-muted">Card Number</td>
+                  <td class="fw-bold">{{ formatCardNumber(selectedCard()!.cardNumber) }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Cardholder Name</td>
+                  <td>{{ selectedCard()!.cardholderName }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Card Type</td>
+                  <td><span class="badge bg-primary">{{ selectedCard()!.cardType }}</span></td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Expiry Date</td>
+                  <td>{{ selectedCard()!.expiryDate | date:'MMMM yyyy' }}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Status</td>
+                  <td><span class="badge" [ngClass]="getCardStatusBadgeClass(selectedCard()!.status)">
+                    {{ selectedCard()!.status }}
+                  </span></td>
+                </tr>
+                @if (selectedCard()!.issueDate) {
+                  <tr>
+                    <td class="text-muted">Issue Date</td>
+                    <td>{{ selectedCard()!.issueDate | date:'mediumDate' }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-muted mb-2">Account Information</h6>
+              @if (selectedCard()!.creditLimit) {
+                <table class="table table-borderless">
+                  <tr>
+                    <td class="text-muted">Credit Limit</td>
+                    <td class="fw-bold">{{ selectedCard()!.creditLimit | currency }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Available Credit</td>
+                    <td class="fw-bold text-success">{{ selectedCard()!.availableBalance | currency }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-muted">Used Balance</td>
+                    <td class="fw-bold text-danger">{{ selectedCard()!.usedBalance | currency }}</td>
+                  </tr>
+                </table>
+              } @else {
+                <table class="table table-borderless">
+                  <tr>
+                    <td class="text-muted">Available Balance</td>
+                    <td class="fw-bold">{{ selectedCard()!.availableBalance || 0 | currency }}</td>
+                  </tr>
+                </table>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          @if (selectedCard()!.status === 'ACTIVE') {
+            <button type="button" class="btn btn-danger" (click)="blockCard(selectedCard()!)">
+              <i class="bi bi-lock-fill me-2"></i>Block Card
+            </button>
+          }
+          <button type="button" class="btn btn-secondary" (click)="closeCardDetailsModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

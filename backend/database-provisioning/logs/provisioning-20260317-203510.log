@@ -1,0 +1,3 @@
+[2026-03-17 20:35:10] [SUCCESS] Connection test passed for 'banking_user_db'
+[2026-03-17 20:35:10] [SUCCESS] Database provisioning completed for user-service
+[2026-03-17 20:35:10] [SUCCESS] All databases provisioned successfully!

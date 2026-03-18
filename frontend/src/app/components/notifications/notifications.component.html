@@ -1,0 +1,211 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Notifications</h2>
+    <div class="btn-group">
+      <button class="btn" [class.btn-primary]="showSendForm()" [class.btn-outline-primary]="!showSendForm()"
+              (click)="showSendForm.set(true)">
+        <i class="bi bi-send me-2"></i>Send
+      </button>
+      <button class="btn" [class.btn-primary]="!showSendForm()" [class.btn-outline-primary]="showSendForm()"
+              (click)="showSendForm.set(false)">
+        <i class="bi bi-list-ul me-2"></i>History
+      </button>
+    </div>
+  </div>
+
+  <!-- Error Alert -->
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>
+        {{ error() }}
+        <button class="btn btn-link btn-sm" (click)="clearError()">Dismiss</button>
+      </div>
+    </div>
+  }
+
+  <!-- Loading Spinner -->
+  @if (loading()) {
+    <div class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Send Notification Form -->
+  @if (showSendForm()) {
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title mb-4">Send Notification</h5>
+            <form>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Notification Type</label>
+                  <select class="form-select" [(ngModel)]="notificationType" name="type">
+                    @for (type of notificationTypes; track type.value) {
+                      <option [value]="type.value">{{ type.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Channel</label>
+                  <select class="form-select" [(ngModel)]="channel" name="channel">
+                    @for (ch of channels; track ch.value) {
+                      <option [value]="ch.value">{{ ch.label }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Recipient</label>
+                <input type="text" class="form-control" [(ngModel)]="recipient" name="recipient"
+                       placeholder="Email address or phone number">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Subject (Optional)</label>
+                <input type="text" class="form-control" [(ngModel)]="subject" name="subject"
+                       placeholder="Notification subject">
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" [(ngModel)]="message" name="message" rows="5"
+                          placeholder="Enter your notification message..."></textarea>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary" [disabled]="!isValidNotification() || loading()"
+                        (click)="sendNotification()">
+                  @if (loading()) {
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                  }
+                  <i class="bi bi-send me-2"></i>Send Notification
+                </button>
+                <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
+                  <i class="bi bi-arrow-counterclockwise me-2"></i>Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="col-lg-4">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-3">
+              <i class="bi bi-lightbulb me-2"></i>Tips
+            </h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>Use clear and concise messages</small>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>Include relevant details in subject</small>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>For email, use a valid email address</small>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>For SMS, use phone number format</small>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Quick Templates -->
+        <div class="card mt-3">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-3">
+              <i class="bi bi-file-text me-2"></i>Quick Templates
+            </h6>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-secondary"
+                      (click)="notificationType = 'TRANSACTION'; channel = 'EMAIL'">
+                Transaction Alert
+              </button>
+              <button class="btn btn-sm btn-outline-secondary"
+                      (click)="notificationType = 'SECURITY'; channel = 'SMS'">
+                Security Code
+              </button>
+              <button class="btn btn-sm btn-outline-secondary"
+                      (click)="notificationType = 'REMINDER'; channel = 'EMAIL'">
+                Account Reminder
+              </button>
+              <button class="btn btn-sm btn-outline-secondary"
+                      (click)="notificationType = 'PROMOTIONAL'; channel = 'PUSH'">
+                Promotion
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Notification History -->
+  @if (!showSendForm()) {
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Notification History</h5>
+      </div>
+      <div class="card-body">
+        @if (notifications().length > 0) {
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Channel</th>
+                  <th>Recipient</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Sent At</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (notification of notifications(); track notification.id) {
+                  <tr>
+                    <td><span class="badge bg-info">{{ notification.type }}</span></td>
+                    <td>{{ notification.channel }}</td>
+                    <td class="text-muted">{{ notification.recipient }}</td>
+                    <td>{{ notification.subject || '-' }}</td>
+                    <td>
+                      <span class="d-inline-block text-truncate" style="max-width: 200px;">
+                        {{ notification.message }}
+                      </span>
+                    </td>
+                    <td><span class="badge" [ngClass]="getStatusBadgeClass(notification.status)">
+                      {{ notification.status }}
+                    </span></td>
+                    <td class="text-muted">{{ formatDate(notification.sentAt || notification.createdAt || '') }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="text-center py-5">
+            <i class="bi bi-bell-slash display-1 text-muted"></i>
+            <h4 class="mt-3">No Notifications</h4>
+            <p class="text-muted">You haven't sent any notifications yet.</p>
+            <button class="btn btn-primary mt-2" (click)="showSendForm.set(true)">
+              <i class="bi bi-send me-2"></i>Send Your First Notification
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

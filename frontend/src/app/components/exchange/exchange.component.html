@@ -1,0 +1,135 @@
+<div class="container-fluid py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body p-4">
+          <h3 class="card-title text-center mb-4">Currency Exchange</h3>
+
+          <!-- Error Alert -->
+          @if (error()) {
+            <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <div>
+                {{ error() }}
+                <button class="btn btn-link btn-sm" (click)="clearError()">Dismiss</button>
+              </div>
+            </div>
+          }
+
+          <!-- From Currency -->
+          <div class="mb-3">
+            <label class="form-label">From</label>
+            <div class="input-group">
+              <select class="form-select" [(ngModel)]="fromCurrency">
+                @for (currency of currencies; track currency.code) {
+                  <option [value]="currency.code">
+                    {{ currency.code }} - {{ currency.name }}
+                  </option>
+                }
+              </select>
+              <input type="number" class="form-control text-end" [(ngModel)]="amount"
+                     placeholder="0.00" min="0" step="0.01">
+            </div>
+          </div>
+
+          <!-- Swap Button -->
+          <div class="text-center my-3">
+            <button class="btn btn-outline-secondary btn-sm swap-btn" (click)="swapCurrencies()">
+              <i class="bi bi-arrow-down-up"></i>
+            </button>
+          </div>
+
+          <!-- To Currency -->
+          <div class="mb-4">
+            <label class="form-label">To</label>
+            <div class="input-group">
+              <select class="form-select" [(ngModel)]="toCurrency">
+                @for (currency of currencies; track currency.code) {
+                  <option [value]="currency.code">
+                    {{ currency.code }} - {{ currency.name }}
+                  </option>
+                }
+              </select>
+              @if (showResult() && exchangeResult()) {
+                <input type="text" class="form-control text-end bg-light"
+                       [value]="exchangeResult()!.result | number:'1.2-2'" readonly>
+              } @else {
+                <input type="text" class="form-control text-end bg-light" value="0.00" readonly>
+              }
+            </div>
+          </div>
+
+          <!-- Exchange Button -->
+          <button class="btn btn-primary w-100 py-2" [disabled]="!isValidExchange() || loading()"
+                  (click)="exchange()">
+            @if (loading()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Exchange
+          </button>
+
+          <!-- Exchange Rate Info -->
+          @if (showResult() && exchangeResult()) {
+            <div class="alert alert-info mt-4 mb-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <small class="d-block text-muted">Exchange Rate</small>
+                  <strong>1 {{ fromCurrency }} = {{ getExchangeRate() | number:'1.4-4' }} {{ toCurrency }}</strong>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" (click)="reset()">
+                  <i class="bi bi-arrow-clockwise"></i> New Exchange
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Quick Reference -->
+      <div class="card mt-4">
+        <div class="card-body">
+          <h6 class="card-subtitle mb-3 text-muted">Popular Exchange Rates</h6>
+          <div class="row text-center">
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">USD to EUR</small>
+                <strong>€0.92</strong>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">USD to GBP</small>
+                <strong>£0.79</strong>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">USD to JPY</small>
+                <strong>¥149.50</strong>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">EUR to USD</small>
+                <strong>$1.09</strong>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">GBP to USD</small>
+                <strong>$1.27</strong>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="p-2 bg-light rounded">
+                <small class="d-block text-muted">USD to INR</small>
+                <strong>₹83.12</strong>
+              </div>
+            </div>
+          </div>
+          <small class="text-muted d-block text-center mt-2">Rates are indicative and may vary</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
